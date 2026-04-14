@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新錄音 133 詳細摘要</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --paper: #fffdf9;
+      --ink: #1b1713;
+      --muted: #6d6255;
+      --line: #d8cab8;
+      --accent: #8a4d2d;
+      --accent-soft: #efe0d1;
+      --shell: rgba(255,255,255,0.74);
+      --shadow: 0 22px 60px rgba(65, 41, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(138, 77, 45, 0.06) 0%, transparent 18%),
+        linear-gradient(180deg, #f8f2ea 0%, #efe5d9 100%);
+      font-family: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.8;
+    }
+    .wrap {
+      width: min(1240px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .hero {
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      box-shadow: var(--shadow);
+      border-radius: 30px;
+      padding: 34px;
+      margin-bottom: 26px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Noto Serif TC", serif;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: clamp(34px, 4vw, 56px);
+      margin-bottom: 14px;
+    }
+    .intro {
+      max-width: 940px;
+      font-size: 18px;
+      color: #41382f;
+      margin: 0 0 18px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stat strong {
+      color: var(--ink);
+      margin-left: 6px;
+      font-size: 14px;
+    }
+    .takeaways {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .takeaway {
+      padding: 18px;
+      border-top: 2px solid var(--accent);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 82%, transparent);
+    }
+    .takeaway-badge {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .takeaway p {
+      margin: 0;
+      font-size: 16px;
+      color: #2a241d;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 14px;
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .toc h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .toc nav {
+      display: grid;
+      gap: 10px;
+    }
+    .toc a {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: inherit;
+      text-decoration: none;
+      padding: 10px 0;
+      border-top: 1px solid rgba(216, 202, 184, 0.8);
+    }
+    .toc a:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .toc span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+    .chapter {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 26px;
+      padding: 26px;
+      scroll-margin-top: 24px;
+    }
+    .chapter-head {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chapter-index {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .chapter h2 {
+      font-size: clamp(26px, 3vw, 38px);
+    }
+    .chapter-summary {
+      margin: 0 0 18px;
+      color: #3a3229;
+      font-size: 17px;
+    }
+    .chapter-body {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .chapter-body-text {
+      margin: 0;
+      color: #4c4136;
+      font-size: 16px;
+    }
+    .quote-box {
+      background: #f6eee4;
+      border: 1px solid rgba(138, 77, 45, 0.14);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .quote-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .quote-list {
+      display: grid;
+      gap: 10px;
+    }
+    .quote-item {
+      margin: 0;
+      color: #5b4a3c;
+      font-size: 15px;
+      padding-left: 14px;
+      border-left: 3px solid rgba(138, 77, 45, 0.22);
+    }
+    .analysis-box {
+      background: #f8f1e7;
+      border: 1px solid var(--line);
+      padding: 18px 18px 14px;
+    }
+    .analysis-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .key-points {
+      margin: 0;
+      padding-left: 20px;
+      color: #2d261f;
+    }
+    .key-points li {
+      margin-bottom: 8px;
+    }
+    .empty-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .appendix {
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .appendix details {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .appendix summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--accent);
+      list-style: none;
+    }
+    .appendix summary::-webkit-details-marker { display: none; }
+    pre {
+      margin: 16px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static;
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100vw - 24px, 1240px);
+        padding-top: 16px;
+      }
+      .hero {
+        padding: 24px 18px;
+      }
+      .chapter {
+        padding: 20px;
+      }
+      .chapter-head {
+        grid-template-columns: 42px 1fr;
+      }
+      .chapter-index {
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar"><div>單頁公開版</div></div>
+      <a href="#">回到索引</a>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">3 分鐘先看懂</div>
+      <h1>新錄音 133 詳細摘要</h1>
+      <p class="intro">這份對談比起純策略，更多是在校準『怎麼講、怎麼做、誰來做』。它一方面在設計對外話術，另一方面也在談新公司的人選、頭銜、主管角色、醫美是否自建，以及重排前後對關鍵人的說服方式。原始逐字稿非常口語，所以這一頁改成以決策脈絡為主，讓你可以先看到會議到底定了哪些核心原則。</p>
+      <div class="stats">
+        <div class="stat">原始行數<strong>27</strong></div>
+        <div class="stat">語意段數<strong>27</strong></div>
+        <div class="stat">高資訊片段<strong>36</strong></div>
+        <div class="stat">噪音略過<strong>0</strong></div>
+      </div>
+      <div class="takeaways">
+        
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>對外話術要先講未來藍圖與新故事，不要把焦點放在爭議與情緒上。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>公司最大的優勢是現金與既有資源，不需要白手起家去外面硬開一套。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>醫美若由自己主導，風險與服務品質都比外部合作更可控。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>新公司會搭正式頭銜與分工，主管必須服務整體，不是只幫自己線。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>跟關鍵人溝通時，要讓他們理解這是公司延續，不是突兀切割。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>重新排線一定有人不滿，但第一波只該排真正想做、願意做的人。</p>
+        </article>
+        
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="toc">
+        <div class="eyebrow">閱讀地圖</div>
+        <h2>這份討論怎麼看</h2>
+        <p>建議先讀左側章節標題抓脈絡，再往右側看每一章的整理稿與重點。</p>
+        <nav>
+          <a href="#messaging"><span>01</span>對外話術先講未來，不先講爭議</a>
+<a href="#capital"><span>02</span>資金與新事業邏輯：既然公司有錢，就應該用現有優勢做事</a>
+<a href="#clinic"><span>03</span>醫美最好自己掌握，不看合作方臉色</a>
+<a href="#role"><span>04</span>新公司要有正式頭銜，但更重要的是主管角色要定清楚</a>
+<a href="#communication"><span>05</span>怎麼跟關鍵人解釋：這是公司延續，不是忽然另起爐灶</a>
+<a href="#timing"><span>06</span>時程、人和與重排原則</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        
+            <section class="chapter" id="messaging">
+              <div class="chapter-head">
+                <div class="chapter-index">01</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>對外話術先講未來，不先講爭議</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">這一份錄音一開頭就在校正敘事。董事長的意思很清楚：不能把大家拉回倒塌、爭議、誰來撈錢這種框架，而是要把注意力重新拉到『接下來要怎麼做、未來藍圖是什麼』。對外講法的核心不是否認問題，而是不要讓問題吃掉整個新計畫的主敘事。</p>
+<p class="chapter-body-text">董事長認為對外敘事不能再沿著崩盤、倒塌、誰來撈錢這種負面字眼走。真正該講的是未來畫面：公司接下來要變成什麼，新平台能帶大家去哪裡。董事長自身的爭議或狀態，不是不提，而是不能讓它變成整個對話的主軸。</p>
+<p class="chapter-body-text">他希望核心成員在轉述時，把故事講成「未來藍圖」，而不是「對舊局勢的防禦」。這樣的說法能讓團隊保有推進感，也比較能激起參與新平台的動機。董事長希望把大家的動機拉回『未來畫面』，而不是只停在對舊局勢的反應。</p>
+<p class="chapter-body-text">爭議部分要淡化，但不是完全不講；重點是比例要控制。這個方向不是不對；可以再調整進去講；但是不能講得像又回到倒掉以前那一套；不然整個味道都會變。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「這個方向不是不對，可以再調整進去講，但是不能講得像又回到倒掉以前那一套。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長認為對外敘事不能再沿著崩盤、倒塌、誰來撈錢這種負面字眼走。</li>
+<li>真正該講的是未來畫面：公司接下來要變成什麼，新平台能帶大家去哪裡。</li>
+<li>董事長自身的爭議或狀態，不是不提，而是不能讓它變成整個對話的主軸。</li>
+<li>他希望核心成員在轉述時，把故事講成「未來藍圖」，而不是「對舊局勢的防禦」。</li>
+<li>這樣的說法能讓團隊保有推進感，也比較能激起參與新平台的動機。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="capital">
+              <div class="chapter-head">
+                <div class="chapter-index">02</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>資金與新事業邏輯：既然公司有錢，就應該用現有優勢做事</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">中前段反覆在講一個觀念：外面重開一家公司，光資金門檻就很高；既然公司本身有資源、有現金，就不該放著不用。董事長把『現金』視為這家公司最大的優勢，也把資金拿去做新事業這件事，定義成讓錢從靜態資產變成有價值的動能。</p>
+<p class="chapter-body-text">公司手上有現金，是目前最不該浪費的優勢。如果跑到外面白手起家，光重新拿出三五千萬，就足以把大部分人嚇退。既然公司本身有資源，就可以把新行業直接放進公司內部孵化，不必再從零開始。</p>
+<p class="chapter-body-text">董事長甚至把條件講得很直白：你不用自己出錢，也可以參與新事業並分到結果。就算最壞情況下新事業沒有快速爆發，醫美至少還能消化會員服務，不至於整個賠穿。這段的核心是在說，公司現在不是沒本錢，而是要不要把本錢變成動能。</p>
+<p class="chapter-body-text">董事長直接把『外部重新創業』和『內部利用資源重啟』做出對照。核心邏輯不是單純省錢，而是利用既有資源降低嘗試新事業的風險。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「再去搞一……其實直銷真的很難搞從搞一家起來的話其實錢真的兩千萬不夠那康樂富的錢是，如果要比公司來一樣康樂富的錢是夠多多了。」</p>
+<p class="quote-item">「反而去外面重新開始做事都哪有錢真金白銀誰再拿個……不要說……就真金白銀，大家怎麼吐得出來，懂嗎對公司來講放在那裡沒有用拿出來就……就是變成有價值別人。」</p>
+<p class="quote-item">「你光講這句話就一定要讓你賺到錢真的沒有醫生是這麼好的真的我為了要得總冠軍，個簽約軍少一點讓球隊有錢去請其他的人員。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>公司手上有現金，是目前最不該浪費的優勢。</li>
+<li>如果跑到外面白手起家，光重新拿出三五千萬，就足以把大部分人嚇退。</li>
+<li>既然公司本身有資源，就可以把新行業直接放進公司內部孵化，不必再從零開始。</li>
+<li>董事長甚至把條件講得很直白：你不用自己出錢，也可以參與新事業並分到結果。</li>
+<li>就算最壞情況下新事業沒有快速爆發，醫美至少還能消化會員服務，不至於整個賠穿。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="clinic">
+              <div class="chapter-head">
+                <div class="chapter-index">03</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>醫美最好自己掌握，不看合作方臉色</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">醫美這段的主張非常明確：如果跟別人合作，風險在別人手上，服務不好你也很難要求；如果自己做，至少可以要求品質、守住會員感受。董事長不是純粹為了做醫美而做醫美，而是把它當成必須掌握主導權的服務能力。</p>
+<p class="chapter-body-text">董事長對外部合作醫美的最大疑慮，不是分潤，而是沒有主導權。一旦合作方服務不好、會員不爽，自己這邊卻很難真正要求對方改善。所以他傾向自己做，至少規格、服務流程與會員體驗都能掌握在自己手上。</p>
+<p class="chapter-body-text">他想把醫美講成「我是在服務你」，而不是只是在賣你一個項目。自己掌握醫美，未來才有可能把它穩定接到新平台的會員服務邏輯上。合作型醫美最大的問題不是分潤，而是你無法主導品質和會員體驗。</p>
+<p class="chapter-body-text">自己掌握醫美，才能把『我是服務你，不是賣你東西』這種定位講得更穩。個醫美好歹也可以消化會員需求；也不會賠多少；如果有一家醫美來服務會員；整體聽起來就不一樣。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「醫美好歹也可以消化會員需求，如果有一家醫美來服務會員，整體聽起來就不一樣。」</p>
+<p class="quote-item">「懂嗎就是開一家新公司嘛新公司那新公司到時候是要外面請那，如果你要去開新公司，還是要那你要自己去開原來的規劃性去開那立特還是說來帶一家新公司你懂嗎你真的講話。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長對外部合作醫美的最大疑慮，不是分潤，而是沒有主導權。</li>
+<li>一旦合作方服務不好、會員不爽，自己這邊卻很難真正要求對方改善。</li>
+<li>所以他傾向自己做，至少規格、服務流程與會員體驗都能掌握在自己手上。</li>
+<li>他想把醫美講成「我是在服務你」，而不是只是在賣你一個項目。</li>
+<li>自己掌握醫美，未來才有可能把它穩定接到新平台的會員服務邏輯上。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="role">
+              <div class="chapter-head">
+                <div class="chapter-index">04</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>新公司要有正式頭銜，但更重要的是主管角色要定清楚</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">中段開始談人選與頭銜。董事長提到執行長、總監、總經理等位置，但真正的重點不是名片好不好看，而是這些頭銜要對應到清楚的職責：主管領薪水是要幫公司打關鍵線、談關鍵人、照顧整體組織，不是藉著主管身分只做自己的下線。這段其實是在訂一個新公司的治理分寸。</p>
+<p class="chapter-body-text">新公司會需要正式頭銜，因為它不是鬆散組合，而是要做成有管理結構的組織。可能出現的角色包括執行長、組織發展總監、總經理等，但職稱背後都要有實際責任。領薪水的主管，工作本質是幫公司談關鍵線、服務整體，而不是只照顧自己的下線。</p>
+<p class="chapter-body-text">如果一個主管用公司資源只幫自己的人，別人很快就會覺得不公平，整個組織會失衡。董事長用薪水與獎金的落差提醒：你不能讓真正做事的人覺得自己被主管制度剝削。所以主管的定位要非常清楚：他是共主、是平台型服務角色，不是換了頭銜的線頭。</p>
+<p class="chapter-body-text">頭銜是必要的，因為它讓角色有正式框架，也讓外界知道這不是鬆散團隊。主管的價值在於服務整體，不是挾公司資源去放大自己的線。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「本來就要有新的氣象，不對那搞不好就是說給你掛個title這個title也是有錢的啦，比如說掛個執行長或什麼真的或是說有幾個來。」</p>
+<p class="quote-item">「因為每個人下面都有老鷹，如果拉姐下面有老鷹你就幫他談一下那我現在就就一般人你自己談就好了，哎呦不一樣就說你是Alan的人。」</p>
+<p class="quote-item">「你才有資格當共主，因為大部分厲害的人也都有自己的下線，不然老可能說我領幾十萬薪水可能嗎我領一百萬那你領三百萬獎金一定要有。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>新公司會需要正式頭銜，因為它不是鬆散組合，而是要做成有管理結構的組織。</li>
+<li>可能出現的角色包括執行長、組織發展總監、總經理等，但職稱背後都要有實際責任。</li>
+<li>領薪水的主管，工作本質是幫公司談關鍵線、服務整體，而不是只照顧自己的下線。</li>
+<li>如果一個主管用公司資源只幫自己的人，別人很快就會覺得不公平，整個組織會失衡。</li>
+<li>董事長用薪水與獎金的落差提醒：你不能讓真正做事的人覺得自己被主管制度剝削。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="communication">
+              <div class="chapter-head">
+                <div class="chapter-index">05</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>怎麼跟關鍵人解釋：這是公司延續，不是忽然另起爐灶</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">後段很多內容其實是在模擬要怎麼跟特定人說明這件事。董事長要求說法要把台北據點、診所規劃、董事長方案、新公司邏輯串成一條線，讓對方理解：公司不是突然分裂，而是在討論一個已經成形、八九成確定的新方案。</p>
+<p class="chapter-body-text">對關鍵人的說明不能講得像「有人又私下要開一家公司」，而是要講成公司正式在往下一步走。說法要把台北據點、診所規劃、董事長方案與新公司串成一條線。董事長希望對方聽完後，理解這不是分裂，而是同一個延續方案的不同面向。</p>
+<p class="chapter-body-text">他直接模擬打電話該怎麼講，表示這個階段已經在準備動員與說服。對話中也出現「你是要自己開，還是來帶新公司」這種選擇題，代表人事布局正在進行。董事長不希望對方聽起來像『又有人私下開一家公司』，而是『公司正式在往下一步走』。</p>
+<p class="chapter-body-text">溝通時要讓對方知道，台北不能就這樣收掉，診所與新公司其實是同一套延續方案。現在有沒有不算懂懂嗎；你要有自己的定位去抓住你自己想要的位置目標還會有新人進來嗎；我會啊在弄一批就有批心了有有事打電話給他講我覺得我覺得寶貝打電話給他講；寶貝打電話給他講你是你的神隊友啊。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「現在有沒有不算懂懂嗎，你要有自己的定位去抓住你自己想要的位置目標還會有新人進來嗎，我會啊在弄一批就有批心了有有事打電話給他講我覺得我覺得寶貝打電話給他講。」</p>
+<p class="quote-item">「因為公司接下來也不能都不動，因為台北要使用寶貝打電話給他講然後公司就說這幾天討論，台北公司你就說從台北公司要辦然後。」</p>
+<p class="quote-item">「之前然後之前上一次說上一次大家來公司開會的時候你講到要開醫美，現在這幾天是同一個方案我現在給你聽，這個方案應該有八九成會之期你剛好已經聽了兩三次了就說康樂福有做的。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>對關鍵人的說明不能講得像「有人又私下要開一家公司」，而是要講成公司正式在往下一步走。</li>
+<li>說法要把台北據點、診所規劃、董事長方案與新公司串成一條線。</li>
+<li>董事長希望對方聽完後，理解這不是分裂，而是同一個延續方案的不同面向。</li>
+<li>他直接模擬打電話該怎麼講，表示這個階段已經在準備動員與說服。</li>
+<li>對話中也出現「你是要自己開，還是來帶新公司」這種選擇題，代表人事布局正在進行。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="timing">
+              <div class="chapter-head">
+                <div class="chapter-index">06</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>時程、人和與重排原則</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">最後收斂到幾個落地問題：大概什麼時候開、重新排線一定會有什麼衝突、第一波要排哪些人。董事長對時程其實頗有信心，甚至認為兩三個月內就可以往開幕推進；但同時也承認重排一定會引發人和問題，所以策略是不急著把所有人都排進來，而是先排真正有能量、有意願做的人。</p>
+<p class="chapter-body-text">董事長對時程其實相當積極，甚至估兩三個月就能推到開幕階段。雖然有人提到秋天、人和、重排衝突等提醒，但董事長整體沒有因此放慢太多。他承認重排一定會有人滿意、有人不滿意，這是不可避免的執行成本。</p>
+<p class="chapter-body-text">因此第一批不應該排所有人，而是先排真正願意做、也能做出能量的人。很久沒動、沒能量的人，不需要一開始就被硬塞進來，否則只會拖慢盤的速度。時間表被講得很積極，顯示內部已經在用『要開了』的節奏思考。</p>
+<p class="chapter-body-text">人和不是附屬問題，而是董事長認為最要小心的執行風險。第一波排線不是要排最滿，而是要排最有效率、最能先做出成果的人。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「搞下去就那個月底就開始找地方了三個月後就開幕了快一點現在是幾月，四月五六月就開幕了六七月就開幕了很快啊很快啊開家一門不用那麼久了，三個月就已經開了那新公司也是一定都開啊。」</p>
+<p class="quote-item">「人和他很重要最重要這不就人和嗎他說要注意人和注意說，做人的事業就是人和啊，因為你沒跟他說我要做什麼他就只說這樣子他說三四月是不可能啊。」</p>
+<p class="quote-item">「會有就是重新排列的問題會出現一些人的衝突會有小的機會我看一直沒有什麼，處理這個事情然後本來不是三四月到看三四月到就三四月到。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長對時程其實相當積極，甚至估兩三個月就能推到開幕階段。</li>
+<li>雖然有人提到秋天、人和、重排衝突等提醒，但董事長整體沒有因此放慢太多。</li>
+<li>他承認重排一定會有人滿意、有人不滿意，這是不可避免的執行成本。</li>
+<li>因此第一批不應該排所有人，而是先排真正願意做、也能做出能量的人。</li>
+<li>很久沒動、沒能量的人，不需要一開始就被硬塞進來，否則只會拖慢盤的速度。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+        <section class="appendix"><div class="eyebrow">Standalone</div><h2>閱讀說明</h2><p class="chapter-summary">這個網址只包含此份摘要內容，頁內不提供其他摘要頁導引。</p></section>
+      </section>
+    </div>
+
+    <div class="footer">單頁公開版。</div>
+  </main>
+</body>
+</html>
